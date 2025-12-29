@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 4 - Bài 1: Debugging CSS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CSS Debugging với DevTools</h1>
+            <p>Học cách debug và fix các lỗi CSS phổ biến</p>
+        </header>
+
+        <main>
+            <section class="devtools">
+                <h2>1. Sử dụng Chrome DevTools</h2>
+                <div class="devtools-steps">
+                    <div class="step">
+                        <h3>Bước 1: Mở DevTools</h3>
+                        <p>Nhấn <kbd>F12</kbd> hoặc <kbd>Ctrl+Shift+I</kbd> (Windows) / <kbd>Cmd+Option+I</kbd> (Mac)</p>
+                    </div>
+                    <div class="step">
+                        <h3>Bước 2: Inspect Element</h3>
+                        <p>Click chuột phải → Inspect hoặc dùng công cụ chọn element (Ctrl+Shift+C)</p>
+                    </div>
+                    <div class="step">
+                        <h3>Bước 3: Xem Computed Styles</h3>
+                        <p>Tab "Computed" hiển thị tất cả CSS đã áp dụng cho element</p>
+                    </div>
+                    <div class="step">
+                        <h3>Bước 4: Edit CSS trực tiếp</h3>
+                        <p>Tab "Styles" cho phép chỉnh sửa CSS và xem kết quả ngay lập tức</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="common-issues">
+                <h2>2. Các Lỗi CSS Phổ Biến</h2>
+                
+                <div class="issue">
+                    <h3>Lỗi 1: Overflow - Nội dung tràn</h3>
+                    <div class="issue-demo">
+                        <div class="overflow-problem">
+                            <p>Nội dung này quá dài và tràn ra ngoài container, làm hỏng layout của trang web.</p>
+                        </div>
+                    </div>
+                    <div class="solution">
+                        <h4>Giải pháp:</h4>
+                        <code>overflow: hidden; hoặc overflow: auto;</code>
+                        <div class="overflow-fixed">
+                            <p>Nội dung này quá dài và tràn ra ngoài container, làm hỏng layout của trang web.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="issue">
+                    <h3>Lỗi 2: Margin Collapse</h3>
+                    <div class="issue-demo">
+                        <div class="margin-collapse-problem">
+                            <div class="box-a">Box A (margin-bottom: 30px)</div>
+                            <div class="box-b">Box B (margin-top: 20px)</div>
+                            <p class="note">Khoảng cách thực tế = 30px (không phải 50px)</p>
+                        </div>
+                    </div>
+                    <div class="solution">
+                        <h4>Giải pháp:</h4>
+                        <code>Dùng padding thay vì margin, hoặc dùng flexbox/grid với gap</code>
+                        <div class="margin-collapse-fixed">
+                            <div class="box-a-fixed">Box A (padding-bottom: 30px)</div>
+                            <div class="box-b-fixed">Box B (padding-top: 20px)</div>
+                            <p class="note">Khoảng cách thực tế = 50px</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="issue">
+                    <h3>Lỗi 3: Z-Index không hoạt động</h3>
+                    <div class="issue-demo">
+                        <div class="z-index-problem">
+                            <div class="z-box-1">Box 1 (z-index: 100)</div>
+                            <div class="z-box-2">Box 2 (z-index: 1)</div>
+                            <p class="note">Box 2 vẫn ở trên vì có position khác static</p>
+                        </div>
+                    </div>
+                    <div class="solution">
+                        <h4>Giải pháp:</h4>
+                        <code>Đảm bảo cả hai element đều có position (relative/absolute/fixed)</code>
+                        <div class="z-index-fixed">
+                            <div class="z-box-1-fixed">Box 1 (z-index: 100)</div>
+                            <div class="z-box-2-fixed">Box 2 (z-index: 1)</div>
+                            <p class="note">Box 1 ở trên vì z-index cao hơn</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="issue">
+                    <h3>Lỗi 4: Width Collapse (Inline-Block spacing)</h3>
+                    <div class="issue-demo">
+                        <div class="width-collapse-problem">
+                            <div class="inline-block-item">Item 1</div>
+                            <div class="inline-block-item">Item 2</div>
+                            <div class="inline-block-item">Item 3</div>
+                            <p class="note">Có khoảng trắng giữa các items do line break</p>
+                        </div>
+                    </div>
+                    <div class="solution">
+                        <h4>Giải pháp:</h4>
+                        <code>Dùng flexbox/grid, hoặc xóa khoảng trắng trong HTML, hoặc font-size: 0</code>
+                        <div class="width-collapse-fixed">
+                            <div class="flex-item">Item 1</div>
+                            <div class="flex-item">Item 2</div>
+                            <div class="flex-item">Item 3</div>
+                            <p class="note">Không có khoảng trắng với flexbox</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="debugging-tips">
+                <h2>3. Tips Debugging</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>1. Sử dụng Border để Debug</h3>
+                        <p>Thêm border tạm thời để xem kích thước thực của element</p>
+                        <code>* { border: 1px solid red; }</code>
+                    </div>
+                    <div class="tip-card">
+                        <h3>2. Sử dụng Background Color</h3>
+                        <p>Thêm background color để xem vùng của element</p>
+                        <code>div { background: rgba(255,0,0,0.2); }</code>
+                    </div>
+                    <div class="tip-card">
+                        <h3>3. Kiểm tra Specificity</h3>
+                        <p>Xem tab "Styles" để biết rule nào được áp dụng và tại sao</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>4. Disable CSS</h3>
+                        <p>Click vào checkbox bên cạnh CSS rule để tắt/bật và xem thay đổi</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>5. Sử dụng Console</h3>
+                        <p>Kiểm tra computed styles bằng JavaScript:</p>
+                        <code>getComputedStyle(element)</code>
+                    </div>
+                    <div class="tip-card">
+                        <h3>6. Validate CSS</h3>
+                        <p>Sử dụng W3C CSS Validator để tìm lỗi syntax</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="practice">
+                <h2>4. Thực hành Debug</h2>
+                <div class="practice-box">
+                    <p>Mở DevTools và thử debug các vấn đề sau:</p>
+                    <ul>
+                        <li>Tại sao element này không căn giữa?</li>
+                        <li>Tại sao margin không hoạt động?</li>
+                        <li>Tại sao z-index không có tác dụng?</li>
+                        <li>Tại sao width không đúng như mong đợi?</li>
+                    </ul>
+                    <div class="debug-exercise">
+                        <div class="exercise-item broken">
+                            <p>Fix tôi: Tôi muốn căn giữa</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

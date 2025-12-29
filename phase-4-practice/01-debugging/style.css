@@ -1,0 +1,381 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #e8e8e8;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+    background: white;
+    padding: 20px;
+    border: 1px solid #ddd;
+    
+}
+
+header h1 {
+    color: #667eea;
+    margin-bottom: 0.5rem;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    border: 1px solid #ddd;
+    
+}
+
+h2 {
+    color: #764ba2;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 0.5rem;
+}
+
+h3 {
+    color: #667eea;
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+}
+
+h4 {
+    color: #4caf50;
+    margin-bottom: 0.5rem;
+}
+
+.info {
+    background: #e3f2fd;
+    padding: 1rem;
+    border-left: 4px solid #2196f3;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+}
+
+code {
+    background: #f5f5f5;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid #ddd;
+    font-family: 'Courier New', monospace;
+    color: #e83e8c;
+    font-size: 0.9rem;
+    display: block;
+    margin: 0.5rem 0;
+}
+
+kbd {
+    background: #333;
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid #ddd;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+}
+
+
+.devtools-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.step {
+    background: #f8f9fa;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-left: 4px solid #667eea;
+}
+
+
+.issue {
+    margin: 2rem 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+}
+
+.issue-demo {
+    background: white;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    margin: 1rem 0;
+    border: 2px dashed #fab1a0;
+}
+
+.solution {
+    background: #e8f5e9;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    margin-top: 1rem;
+    border-left: 4px solid #4caf50;
+}
+
+.note {
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+
+
+.overflow-problem {
+    width: 200px;
+    height: 100px;
+    background: #fab1a0;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    
+}
+
+.overflow-fixed {
+    width: 200px;
+    height: 100px;
+    background: #55efc4;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    overflow: hidden; 
+}
+
+
+.margin-collapse-problem {
+    background: #f8f9fa;
+    padding: 1rem;
+    border: 1px solid #ddd;
+}
+
+.box-a {
+    background: #55efc4;
+    padding: 1rem;
+    margin-bottom: 30px;
+    border: 1px solid #ddd;
+    font-weight: bold;
+}
+
+.box-b {
+    background: #74b9ff;
+    padding: 1rem;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    font-weight: bold;
+    color: white;
+}
+
+.margin-collapse-fixed {
+    background: #f8f9fa;
+    padding: 1rem;
+    border: 1px solid #ddd;
+}
+
+.box-a-fixed {
+    background: #55efc4;
+    padding: 1rem;
+    padding-bottom: 30px; 
+    border: 1px solid #ddd;
+    font-weight: bold;
+}
+
+.box-b-fixed {
+    background: #74b9ff;
+    padding: 1rem;
+    padding-top: 20px; 
+    border: 1px solid #ddd;
+    font-weight: bold;
+    color: white;
+}
+
+
+.z-index-problem {
+    position: relative;
+    background: #f8f9fa;
+    padding: 20px;
+    border: 1px solid #ddd;
+    min-height: 150px;
+}
+
+.z-box-1 {
+    background: #55efc4;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    position: static; 
+    z-index: 100;
+    font-weight: bold;
+}
+
+.z-box-2 {
+    background: #fab1a0;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    position: relative; 
+    z-index: 1;
+    margin-top: -30px;
+    margin-left: 50px;
+    font-weight: bold;
+    color: white;
+}
+
+.z-index-fixed {
+    position: relative;
+    background: #f8f9fa;
+    padding: 20px;
+    border: 1px solid #ddd;
+    min-height: 150px;
+}
+
+.z-box-1-fixed {
+    background: #55efc4;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    position: relative; 
+    z-index: 100; 
+    font-weight: bold;
+}
+
+.z-box-2-fixed {
+    background: #fab1a0;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    position: relative; 
+    z-index: 1; 
+    margin-top: -30px;
+    margin-left: 50px;
+    font-weight: bold;
+    color: white;
+}
+
+
+.width-collapse-problem {
+    background: #f8f9fa;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    font-size: 0; 
+}
+
+.inline-block-item {
+    display: inline-block;
+    width: 30%;
+    background: #667eea;
+    color: white;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1rem; 
+}
+
+.width-collapse-fixed {
+    background: #f8f9fa;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    display: flex; 
+    gap: 1rem;
+}
+
+.flex-item {
+    flex: 1;
+    background: #55efc4;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-weight: bold;
+}
+
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.tip-card {
+    background: #f8f9fa;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-left: 4px solid #667eea;
+}
+
+.tip-card h3 {
+    color: #667eea;
+    margin-bottom: 0.5rem;
+}
+
+.tip-card p {
+    margin-bottom: 0.5rem;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+
+.practice-box {
+    background: #e8f5e9;
+    padding: 15px;
+    border-left: 4px solid #4caf50;
+    border: 1px solid #ddd;
+}
+
+.practice-box ul {
+    margin-left: 2rem;
+    margin-top: 1rem;
+}
+
+.practice-box li {
+    margin-bottom: 0.5rem;
+    color: #2e7d32;
+}
+
+.debug-exercise {
+    background: white;
+    padding: 20px;
+    border: 1px solid #ddd;
+    margin-top: 1rem;
+}
+
+.exercise-item {
+    background: #fab1a0;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-weight: bold;
+}
+
+.exercise-item.broken {
+    
+    width: 200px;
+    margin: 0 auto; 
+}
+
+
+@media (min-width: 768px) {
+    .devtools-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tips-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .tips-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+

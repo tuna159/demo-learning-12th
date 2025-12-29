@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 5 - Bài 5: Landing Page với Tailwind</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-purple-600">DemoApp</div>
+                <ul class="hidden md:flex space-x-6">
+                    <li><a href="#home" class="text-gray-700 hover:text-purple-600 transition">Trang chủ</a></li>
+                    <li><a href="#features" class="text-gray-700 hover:text-purple-600 transition">Tính năng</a></li>
+                    <li><a href="#about" class="text-gray-700 hover:text-purple-600 transition">Giới thiệu</a></li>
+                    <li><a href="#contact" class="text-gray-700 hover:text-purple-600 transition">Liên hệ</a></li>
+                </ul>
+                <button class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">
+                    Đăng nhập
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    
+    <section id="home" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                Xây Dựng Giao Diện Hiện Đại
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">
+                Với Tailwind CSS, code nhanh hơn, hiệu quả hơn
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-purple-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition transform hover:scale-105">
+                    Bắt đầu ngay
+                </button>
+                <button class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-purple-600 transition">
+                    Tìm hiểu thêm
+                </button>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">
+                Tính Năng Nổi Bật
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-8 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold mb-3">Code Nhanh</h3>
+                    <p class="opacity-90">Với Tailwind, code nhanh hơn 2-3 lần so với CSS thuần.</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-500 to-green-600 text-white p-8 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-xl font-bold mb-3">Responsive</h3>
+                    <p class="opacity-90">Responsive dễ dàng với breakpoints có sẵn.</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-8 rounded-lg shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-xl font-bold mb-3">Design System</h3>
+                    <p class="opacity-90">Consistent design system, không cần lo về spacing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="about" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gray-800">
+                        Về Dự Án
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Đây là landing page được xây dựng hoàn toàn bằng Tailwind CSS. 
+                        Tất cả styling được thực hiện trực tiếp trong HTML thông qua utility classes.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Không cần file CSS riêng, code ngắn gọn và dễ bảo trì.
+                    </p>
+                    <button class="bg-purple-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-purple-700 transition">
+                        Tìm hiểu thêm
+                    </button>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500 to-pink-500 p-12 rounded-lg shadow-xl text-white text-center">
+                    <div class="text-6xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold mb-2">Tailwind CSS</h3>
+                    <p class="opacity-90">Utility-First Framework</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold text-purple-600 mb-2">100%</div>
+                    <div class="text-gray-600">Responsive</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-purple-600 mb-2">2x</div>
+                    <div class="text-gray-600">Nhanh hơn</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-purple-600 mb-2">50+</div>
+                    <div class="text-gray-600">Utility Classes</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-purple-600 mb-2">∞</div>
+                    <div class="text-gray-600">Khả năng</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-20 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                Sẵn sàng bắt đầu?
+            </h2>
+            <p class="text-xl mb-8 opacity-90">
+                Tham gia ngay để học Tailwind CSS hiệu quả
+            </p>
+            <button class="bg-white text-purple-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition transform hover:scale-105 shadow-lg">
+                Bắt đầu ngay
+            </button>
+        </div>
+    </section>
+
+    
+    <footer id="contact" class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">DemoApp</h3>
+                    <p class="text-gray-400">Xây dựng giao diện hiện đại với Tailwind CSS</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Liên kết</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Trang chủ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Tính năng</a></li>
+                        <li><a href="#" class="hover:text-white transition">Giới thiệu</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Hỗ trợ</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Tài liệu</a></li>
+                        <li><a href="#" class="hover:text-white transition">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Theo dõi</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">Facebook</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">Twitter</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 DemoApp. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

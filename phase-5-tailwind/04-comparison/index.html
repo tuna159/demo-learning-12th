@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 5 - Bài 4: So Sánh CSS Thuần vs Tailwind</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* CSS thuần cho phần so sánh */
+        .vanilla-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .vanilla-button {
+            background: white;
+            color: #667eea;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .vanilla-button:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen py-8 px-4">
+    <div class="max-w-6xl mx-auto">
+        <header class="bg-white rounded-lg shadow-xl p-8 mb-8 text-center">
+            <h1 class="text-4xl font-bold text-purple-600 mb-2">CSS Thuần vs Tailwind</h1>
+            <p class="text-gray-600">So sánh trực tiếp để hiểu rõ sự khác biệt</p>
+        </header>
+
+        <main class="space-y-8">
+            
+            <section class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-purple-700 mb-6 border-b-2 border-purple-500 pb-2">
+                    1. Card Component
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    
+                    <div>
+                        <h3 class="font-bold text-blue-700 mb-4">CSS Thuần</h3>
+                        <div class="vanilla-card">
+                            <h4 class="text-xl font-bold mb-2">Card Title</h4>
+                            <p class="mb-4 opacity-90">Đây là card được tạo bằng CSS thuần. Code tách biệt trong file CSS.</p>
+                            <button class="vanilla-button">Click me</button>
+                        </div>
+                        <div class="mt-4 bg-gray-50 p-4 rounded-lg">
+                            <p class="text-sm font-bold mb-2">HTML:</p>
+                            <pre class="bg-gray-800 text-green-400 p-3 rounded text-xs overflow-x-auto"><code>&lt;div class="vanilla-card"&gt;
+  &lt;h4&gt;Card Title&lt;/h4&gt;
+  &lt;p&gt;Content...&lt;/p&gt;
+  &lt;button class="vanilla-button"&gt;Click&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                            <p class="text-sm font-bold mt-2 mb-2">CSS:</p>
+                            <pre class="bg-gray-800 text-green-400 p-3 rounded text-xs overflow-x-auto"><code>.vanilla-card {
+  background: linear-gradient(...);
+  padding: 2rem;
+  border-radius: 10px;
+}</code></pre>
+                        </div>
+                    </div>
+                    
+                    
+                    <div>
+                        <h3 class="font-bold text-green-700 mb-4">Tailwind CSS</h3>
+                        <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-8 rounded-lg shadow-md">
+                            <h4 class="text-xl font-bold mb-2">Card Title</h4>
+                            <p class="mb-4 opacity-90">Đây là card được tạo bằng Tailwind. Tất cả style trong HTML.</p>
+                            <button class="bg-white text-purple-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                                Click me
+                            </button>
+                        </div>
+                        <div class="mt-4 bg-gray-50 p-4 rounded-lg">
+                            <p class="text-sm font-bold mb-2">HTML + Tailwind:</p>
+                            <pre class="bg-gray-800 text-green-400 p-3 rounded text-xs overflow-x-auto"><code>&lt;div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-8 rounded-lg shadow-md"&gt;
+  &lt;h4 class="text-xl font-bold mb-2"&gt;Card Title&lt;/h4&gt;
+  &lt;p class="mb-4 opacity-90"&gt;Content...&lt;/p&gt;
+  &lt;button class="bg-white text-purple-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100"&gt;
+    Click
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-purple-700 mb-6 border-b-2 border-purple-500 pb-2">
+                    2. Responsive Grid Layout
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    
+                    <div>
+                        <h3 class="font-bold text-blue-700 mb-4">CSS Thuần</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-blue-500 p-4 rounded text-white text-center">1</div>
+                            <div class="bg-blue-500 p-4 rounded text-white text-center">2</div>
+                            <div class="bg-blue-500 p-4 rounded text-white text-center">3</div>
+                        </div>
+                        <div class="mt-4 bg-gray-50 p-4 rounded-lg">
+                            <p class="text-sm font-bold mb-2">CSS:</p>
+                            <pre class="bg-gray-800 text-green-400 p-3 rounded text-xs overflow-x-auto"><code>.grid-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                    
+                    
+                    <div>
+                        <h3 class="font-bold text-green-700 mb-4">Tailwind CSS</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-green-500 p-4 rounded text-white text-center">1</div>
+                            <div class="bg-green-500 p-4 rounded text-white text-center">2</div>
+                            <div class="bg-green-500 p-4 rounded text-white text-center">3</div>
+                        </div>
+                        <div class="mt-4 bg-gray-50 p-4 rounded-lg">
+                            <p class="text-sm font-bold mb-2">HTML:</p>
+                            <pre class="bg-gray-800 text-green-400 p-3 rounded text-xs overflow-x-auto"><code>&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"&gt;
+  ...
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-purple-700 mb-6 border-b-2 border-purple-500 pb-2">
+                    3. Ưu & Nhược Điểm
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-700 mb-4">CSS Thuần</h3>
+                        <div class="space-y-3">
+                            <div class="bg-green-50 p-3 rounded-lg border-l-4 border-green-500">
+                                <p class="font-bold text-green-700 mb-1">✅ Ưu điểm</p>
+                                <ul class="text-sm text-gray-700 space-y-1 list-disc list-inside">
+                                    <li>Hiểu sâu cách CSS hoạt động</li>
+                                    <li>Code tách biệt, dễ quản lý</li>
+                                    <li>Không phụ thuộc framework</li>
+                                    <li>Flexible, tùy chỉnh dễ</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg border-l-4 border-red-500">
+                                <p class="font-bold text-red-700 mb-1">❌ Nhược điểm</p>
+                                <ul class="text-sm text-gray-700 space-y-1 list-disc list-inside">
+                                    <li>Code dài hơn, chậm hơn</li>
+                                    <li>Phải viết media queries</li>
+                                    <li>Dễ mắc lỗi naming</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-green-700 mb-4">Tailwind CSS</h3>
+                        <div class="space-y-3">
+                            <div class="bg-green-50 p-3 rounded-lg border-l-4 border-green-500">
+                                <p class="font-bold text-green-700 mb-1">✅ Ưu điểm</p>
+                                <ul class="text-sm text-gray-700 space-y-1 list-disc list-inside">
+                                    <li>Code nhanh, ngắn gọn</li>
+                                    <li>Responsive dễ dàng</li>
+                                    <li>Consistent design</li>
+                                    <li>Purge CSS tự động</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg border-l-4 border-red-500">
+                                <p class="font-bold text-red-700 mb-1">❌ Nhược điểm</p>
+                                <ul class="text-sm text-gray-700 space-y-1 list-disc list-inside">
+                                    <li>HTML dài với nhiều class</li>
+                                    <li>Cần hiểu CSS thuần trước</li>
+                                    <li>Phụ thuộc framework</li>
+                                    <li>Học curve ban đầu</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-purple-700 mb-6 border-b-2 border-purple-500 pb-2">
+                    4. Khi Nào Dùng Gì?
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                        <h3 class="font-bold text-blue-700 mb-3">Dùng CSS Thuần khi:</h3>
+                        <ul class="text-sm text-gray-700 space-y-2 list-disc list-inside">
+                            <li>Học tập, muốn hiểu sâu CSS</li>
+                            <li>Dự án nhỏ, đơn giản</li>
+                            <li>Cần tùy chỉnh phức tạp</li>
+                            <li>Không muốn phụ thuộc framework</li>
+                            <li>Team chưa quen Tailwind</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                        <h3 class="font-bold text-green-700 mb-3">Dùng Tailwind khi:</h3>
+                        <ul class="text-sm text-gray-700 space-y-2 list-disc list-inside">
+                            <li>Đã nắm vững CSS thuần</li>
+                            <li>Cần code nhanh, prototype</li>
+                            <li>Dự án lớn, nhiều component</li>
+                            <li>Team đã quen Tailwind</li>
+                            <li>Cần consistent design system</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-purple-700 mb-6 border-b-2 border-purple-500 pb-2">
+                    5. Best Practice
+                </h2>
+                
+                <div class="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">
+                    <h3 class="font-bold text-yellow-700 mb-3">Khuyến nghị:</h3>
+                    <ol class="text-sm text-gray-700 space-y-2 list-decimal list-inside">
+                        <li><strong>Học CSS thuần trước</strong> - Hiểu sâu cách CSS hoạt động</li>
+                        <li><strong>Sau đó học Tailwind</strong> - Dùng như công cụ tăng tốc</li>
+                        <li><strong>Kết hợp cả hai</strong> - Tailwind cho layout, CSS thuần cho custom</li>
+                        <li><strong>Không phụ thuộc</strong> - Biết cả hai để linh hoạt</li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
+
